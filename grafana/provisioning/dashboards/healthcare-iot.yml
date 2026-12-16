@@ -1,0 +1,12 @@
+# Load dashboards from JSON files mounted at /etc/grafana/dashboards.
+apiVersion: 1
+providers:
+  - name: healthcare-iot
+    orgId: 1
+    folder: Healthcare IoT
+    type: file
+    disableDeletion: true
+    allowUiUpdates: false
+    updateIntervalSeconds: 30
+    options:
+      path: /etc/grafana/dashboards

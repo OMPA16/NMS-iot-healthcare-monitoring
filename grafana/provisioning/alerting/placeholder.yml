@@ -1,0 +1,2 @@
+# No alert rules yet; this file keeps the directory Grafana expects.
+apiVersion: 1

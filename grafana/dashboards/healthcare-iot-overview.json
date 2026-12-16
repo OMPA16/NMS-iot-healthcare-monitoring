@@ -1,0 +1,131 @@
+{
+  "uid": "health-iot-overview",
+  "title": "Healthcare IoT – Overview",
+  "tags": [
+    "healthcare",
+    "iot",
+    "zabbix"
+  ],
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "30s",
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "type": "timeseries",
+      "title": "Heart Rate (bpm)",
+      "datasource": {
+        "type": "alexanderzobnin-zabbix-datasource",
+        "uid": "zbx"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "queryType": "0",
+          "group": {
+            "filter": "Healthcare IoT"
+          },
+          "host": {
+            "filter": "simulated-iot-1"
+          },
+          "application": {
+            "filter": ""
+          },
+          "itemTag": {
+            "filter": ""
+          },
+          "item": {
+            "filter": "Heart Rate"
+          },
+          "functions": [],
+          "options": {
+            "showDisabledItems": false
+          },
+          "datasource": {
+            "type": "alexanderzobnin-zabbix-datasource",
+            "uid": "zbx"
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "min": 40,
+          "max": 120,
+          "custom": {
+            "lineWidth": 2,
+            "pointSize": 5,
+            "showPoints": "always"
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 12,
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "type": "timeseries",
+      "title": "SpO2 (%)",
+      "datasource": {
+        "type": "alexanderzobnin-zabbix-datasource",
+        "uid": "zbx"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "queryType": "0",
+          "group": {
+            "filter": "Healthcare IoT"
+          },
+          "host": {
+            "filter": "simulated-iot-1"
+          },
+          "application": {
+            "filter": ""
+          },
+          "itemTag": {
+            "filter": ""
+          },
+          "item": {
+            "filter": "SpO2"
+          },
+          "functions": [],
+          "options": {
+            "showDisabledItems": false
+          },
+          "datasource": {
+            "type": "alexanderzobnin-zabbix-datasource",
+            "uid": "zbx"
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "min": 85,
+          "max": 100,
+          "custom": {
+            "lineWidth": 2,
+            "pointSize": 5,
+            "showPoints": "always"
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 12,
+        "x": 12,
+        "y": 0
+      }
+    }
+  ]
+}

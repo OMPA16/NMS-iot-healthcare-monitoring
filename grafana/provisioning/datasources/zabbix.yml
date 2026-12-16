@@ -1,0 +1,17 @@
+# Zabbix datasource. Credentials come from the grafana container's environment.
+apiVersion: 1
+datasources:
+  - name: Zabbix
+    uid: zbx
+    type: alexanderzobnin-zabbix-datasource
+    access: proxy
+    url: http://zabbix-web:8080/api_jsonrpc.php
+    isDefault: true
+    editable: false
+    jsonData:
+      authType: userLogin
+      username: ${ZABBIX_API_USER}
+      trends: true
+      cacheTTL: 1h
+    secureJsonData:
+      password: ${ZABBIX_API_PASSWORD}

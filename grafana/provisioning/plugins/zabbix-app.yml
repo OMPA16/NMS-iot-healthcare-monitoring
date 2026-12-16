@@ -1,0 +1,6 @@
+# Enable the Zabbix app plugin (installed at startup via GF_PLUGINS_PREINSTALL).
+apiVersion: 1
+apps:
+  - type: alexanderzobnin-zabbix-app
+    org_id: 1
+    disabled: false

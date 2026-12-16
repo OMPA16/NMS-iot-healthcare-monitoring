@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<zabbix_export>
+  <version>7.0</version>
+  <template_groups>
+    <template_group>
+      <uuid>850805a37ff0437bbbdefca1a0cb8442</uuid>
+      <name>Templates/Healthcare</name>
+    </template_group>
+  </template_groups>
+  <templates>
+    <template>
+      <uuid>ec561ef5ff244520874cd200b715b56e</uuid>
+      <template>Template Healthcare IoT Basic</template>
+      <name>Template Healthcare IoT Basic</name>
+      <groups>
+        <group>
+          <name>Templates/Healthcare</name>
+        </group>
+      </groups>
+      <items>
+        <item>
+          <uuid>3acd216f446445d3b73b53a223c0fae3</uuid>
+          <name>Device uptime</name>
+          <type>SNMP_AGENT</type>
+          <snmp_oid>1.3.6.1.2.1.1.3.0</snmp_oid>
+          <key>sysUpTime</key>
+          <delay>30s</delay>
+          <units>uptime</units>
+          <preprocessing>
+            <step>
+              <type>MULTIPLIER</type>
+              <parameters>
+                <parameter>0.01</parameter>
+              </parameters>
+            </step>
+          </preprocessing>
+        </item>
+        <item>
+          <uuid>fa8c0858d3134cf0933069ef005c95bc</uuid>
+          <name>Heart Rate</name>
+          <type>SNMP_AGENT</type>
+          <snmp_oid>1.3.6.1.4.1.8072.1.3.2.1.0</snmp_oid>
+          <key>hr.bpm</key>
+          <delay>30s</delay>
+          <units>bpm</units>
+        </item>
+        <item>
+          <uuid>62d05d2a217c49ab93a86e60cdd796f4</uuid>
+          <name>SpO2</name>
+          <type>SNMP_AGENT</type>
+          <snmp_oid>1.3.6.1.4.1.8072.1.3.2.3.0</snmp_oid>
+          <key>spo2.percent</key>
+          <delay>30s</delay>
+          <units>%</units>
+          <triggers>
+            <trigger>
+              <uuid>2e6e707a9ac04c75abc072c198822ae6</uuid>
+              <expression>last(/Template Healthcare IoT Basic/spo2.percent)&lt;90</expression>
+              <name>SpO2 low &lt; 90%</name>
+              <priority>HIGH</priority>
+            </trigger>
+          </triggers>
+        </item>
+      </items>
+    </template>
+  </templates>
+</zabbix_export>
